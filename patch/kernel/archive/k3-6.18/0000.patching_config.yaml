@@ -1,0 +1,16 @@
+config:
+
+  # Board device trees that are not in the TI kernel yet are copied from dt/
+  # into arch/arm64/boot/dts/ti/ after the patches have been applied.
+  # auto-patch-dt-makefile then adds a dtb-$(CONFIG_ARCH_K3) target for every
+  # copied .dts file (.dtsi include-only files are never matched).
+  dts-directories:
+    - { source: "dt", target: "arch/arm64/boot/dts/ti" }
+
+  auto-patch-dt-makefile:
+    - { directory: "arch/arm64/boot/dts/ti", config-var: "CONFIG_ARCH_K3" }
+
+  # No patches-to-git do-not-commit regex for the Makefile here: unlike the
+  # k3-tq tree, this directory carries a patch (BeagleBadge overlay) that edits
+  # arch/arm64/boot/dts/ti/Makefile, and excluding the Makefile would drop that
+  # hunk when the patches are rewritten.
